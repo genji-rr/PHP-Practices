@@ -1,9 +1,9 @@
 <?php
   function adjacent_words( $file ) {
     $content = file_get_contents( $file );
-    $content = strtolower( preg_replace("#[[:punct:]]#", "", $content) ); //Normalize, Remove Punctuation
+    $content = strtolower( preg_replace("#[[:punct:]]#", "", $content) ); 
     $stop_words = [ 'a', 'an', 'and', 'is', 'the', 'uh', 'umm' ];
-    $content = preg_replace('/\b('.implode('|',$stop_words).')\b/','',$content); //Remove stop words
+    $content = preg_replace('/\b('.implode('|',$stop_words).')\b/','',$content); 
 
     $words = array_values( array_filter( explode( " ", $content ) ) );
 
